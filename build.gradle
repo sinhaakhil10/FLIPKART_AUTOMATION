@@ -61,7 +61,7 @@ mainClassName = 'demo.App'
 
 checkstyle {
     toolVersion = '8.45' // Check for the latest version compatible with your setup
-    config = rootProject.resources.text.fromFile('__CRIO__/checkstyle.xml')
+    configFile = file("${projectDir}/__CRIO__/checkstyle.xml")
     sourceSets = [sourceSets.test]
     ignoreFailures = true
 }
