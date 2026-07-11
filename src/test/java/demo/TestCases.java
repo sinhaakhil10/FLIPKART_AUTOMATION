@@ -83,19 +83,19 @@ public class TestCases {
         Wrappers.pressEnterKey(driver);
         Thread.sleep(3000);
         System.out.println("wait 2");
-        List<WebElement> titles = driver.findElements(By.xpath("//div[@class='RG5Slk']"));
+        //List<WebElement> titles = driver.findElements(By.xpath("//div[@class='RG5Slk']"));
         List<WebElement> discounts = driver.findElements(By.xpath("//div[@class='HQe8jr']"));
 
-        for (int i = 0; i < titles.size() && i < discounts.size(); i++) {
+        for (WebElement discount:discounts) {
 
-            String title = titles.get(i).getText();
 
-            String discountValue = discounts.get(i).getText().replace("% off", "").trim();
+            String discountValue = discount.getText().replace("% off", "").trim();
 
-            int discount = Integer.parseInt(discountValue);
+            int discountInteger = Integer.parseInt(discountValue);
 
-            if (discount > 17) {
-                System.out.println(title + " - " + discount + "% off");
+            if (discountInteger > 0) {
+                String title = discount.findElement(By.xpath(".//ancestor::div[@class='ZFwe0M row']//div[@class='RG5Slk']")).getText();
+                System.out.println(title + " - " + discountInteger + "% off");
             }
         } 
     }
