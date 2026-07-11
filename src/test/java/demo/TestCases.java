@@ -93,7 +93,7 @@ public class TestCases {
 
             int discountInteger = Integer.parseInt(discountValue);
 
-            if (discountInteger > 0) {
+            if (discountInteger > 17) {
                 String title = discount.findElement(By.xpath(".//ancestor::div[@class='ZFwe0M row']//div[@class='RG5Slk']")).getText();
                 System.out.println(title + " - " + discountInteger + "% off");
             }
